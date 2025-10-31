@@ -1,0 +1,442 @@
+<?xml version="1.0"?>
+<sdf version="1.7">
+  <world name="default">
+
+    <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics"/>
+    <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands"/>
+    <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster"/>
+    <plugin filename="gz-sim-sensors-system" name="gz::sim::systems::Sensors">
+      <render_engine>ogre2</render_engine>
+    </plugin>
+
+    <!-- Ground plane -->
+    <model name="ground_plane">
+      <static>1</static>
+      <link name="link">
+        <collision name="collision">
+          <geometry>
+            <plane><normal>0 0 1</normal><size>100 100</size></plane>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <plane><normal>0 0 1</normal><size>100 100</size></plane>
+          </geometry>
+          <material>
+            <script>
+              <uri>file://media/materials/scripts/gazebo.material</uri>
+              <name>Gazebo/Grey</name>
+            </script>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <light name="sun" type="directional">
+      <cast_shadows>1</cast_shadows>
+      <pose>0 0 10 0 0 0</pose>
+      <diffuse>0.8 0.8 0.8 1</diffuse>
+      <specular>0.2 0.2 0.2 1</specular>
+      <direction>-0.5 0.1 -0.9</direction>
+    </light>
+
+    <scene>
+      <shadows>0</shadows>
+      <ambient>0.4 0.4 0.4 1</ambient>
+      <background>0.7 0.7 0.7 1</background>
+    </scene>
+
+    <gui fullscreen="0">
+      <camera name="user_camera">
+        <pose>0.212076 2.16232 18.1627 0 1.5698 -1.43416</pose>
+        <view_controller>orbit</view_controller>
+      </camera>
+    </gui>
+
+    <physics type="ode">
+      <max_step_size>0.001</max_step_size>
+    </physics>
+    <gravity>0 0 -9.8</gravity>
+
+    <!-- === WALLS AS SEPARATE MODELS === -->
+
+    <model name="Wall_Stage_1">
+      <static>1</static>
+      <pose>1.5 3 0 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <pose>0 0 0.6 0 0 0</pose>
+          <geometry><box><size>1 0.045 1.2</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <pose>0 0 0.6 0 0 0</pose>
+          <geometry><box><size>1 0.045 1.2</size></box></geometry>
+          <material>
+            <script>
+              <uri>file://media/materials/scripts/gazebo.material</uri>
+              <name>Gazebo/Grey</name>
+            </script>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="Wall_0">
+      <static>1</static>
+      <pose>2 0 0 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <pose>0 0 0.6 0 0 0</pose>
+          <geometry><box><size>2 0.045 1.2</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <pose>0 0 0.6 0 0 0</pose>
+          <geometry><box><size>2 0.045 1.2</size></box></geometry>
+          <material>
+            <script>
+              <uri>file://media/materials/scripts/gazebo.material</uri>
+              <name>Gazebo/Grey</name>
+            </script>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="Wall_1">
+      <static>1</static>
+      <pose>3 2.5 0 0 0 1.57</pose>
+      <link name="link">
+        <collision name="collision">
+          <pose>0 0 0.6 0 0 0</pose>
+          <geometry><box><size>5 0.045 1.2</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <pose>0 0 0.6 0 0 0</pose>
+          <geometry><box><size>5 0.045 1.2</size></box></geometry>
+          <material>
+            <script>
+              <uri>file://media/materials/scripts/gazebo.material</uri>
+              <name>Gazebo/Grey</name>
+            </script>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="Wall_2">
+      <static>1</static>
+      <pose>1 1 0 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <pose>0 0 0.6 0 0 0</pose>
+          <geometry><box><size>2 0.045 1.2</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <pose>0 0 0.6 0 0 0</pose>
+          <geometry><box><size>2 0.045 1.2</size></box></geometry>
+          <material>
+            <script>
+              <uri>file://media/materials/scripts/gazebo.material</uri>
+              <name>Gazebo/Grey</name>
+            </script>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="Wall_3">
+      <static>1</static>
+      <pose>0 2 0 0 0 1.57</pose>
+      <link name="link">
+        <collision name="collision">
+          <pose>0 0 0.6 0 0 0</pose>
+          <geometry><box><size>2 0.045 1.2</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <pose>0 0 0.6 0 0 0</pose>
+          <geometry><box><size>2 0.045 1.2</size></box></geometry>
+          <material>
+            <script>
+              <uri>file://media/materials/scripts/gazebo.material</uri>
+              <name>Gazebo/Grey</name>
+            </script>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="Wall_4">
+      <static>1</static>
+      <pose>2 2 0 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <pose>0 0 0.6 0 0 0</pose>
+          <geometry><box><size>2 0.045 1.2</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <pose>0 0 0.6 0 0 0</pose>
+          <geometry><box><size>2 0.045 1.2</size></box></geometry>
+          <material>
+            <script>
+              <uri>file://media/materials/scripts/gazebo.material</uri>
+              <name>Gazebo/Grey</name>
+            </script>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="Wall_10">
+      <static>1</static>
+      <pose>-3 2.5 0 0 0 1.57</pose>
+      <link name="link">
+        <collision name="collision">
+          <pose>0 0 0.6 0 0 0</pose>
+          <geometry><box><size>5 0.045 1.2</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <pose>0 0 0.6 0 0 0</pose>
+          <geometry><box><size>5 0.045 1.2</size></box></geometry>
+          <material>
+            <script>
+              <uri>file://media/materials/scripts/gazebo.material</uri>
+              <name>Gazebo/Grey</name>
+            </script>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="Wall_12">
+      <static>1</static>
+      <pose>-1 2.5 0 0 0 1.57</pose>
+      <link name="link">
+        <collision name="collision">
+          <pose>0 0 0.6 0 0 0</pose>
+          <geometry><box><size>3 0.045 1.2</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <pose>0 0 0.6 0 0 0</pose>
+          <geometry><box><size>3 0.045 1.2</size></box></geometry>
+          <material>
+            <script>
+              <uri>file://media/materials/scripts/gazebo.material</uri>
+              <name>Gazebo/Grey</name>
+            </script>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="Wall_13">
+      <static>1</static>
+      <pose>-1.5 2 0 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <pose>0 0 0.6 0 0 0</pose>
+          <geometry><box><size>1 0.045 1.2</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <pose>0 0 0.6 0 0 0</pose>
+          <geometry><box><size>1 0.045 1.2</size></box></geometry>
+          <material>
+            <script>
+              <uri>file://media/materials/scripts/gazebo.material</uri>
+              <name>Gazebo/Grey</name>
+            </script>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="Wall_11">
+      <static>1</static>
+      <pose>-1.5 1 0 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <pose>0 0 0.6 0 0 0</pose>
+          <geometry><box><size>1 0.045 1.2</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <pose>0 0 0.6 0 0 0</pose>
+          <geometry><box><size>1 0.045 1.2</size></box></geometry>
+          <material>
+            <script>
+              <uri>file://media/materials/scripts/gazebo.material</uri>
+              <name>Gazebo/Grey</name>
+            </script>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="Wall_14">
+      <static>1</static>
+      <pose>-2 2.5 0 0 0 1.57</pose>
+      <link name="link">
+        <collision name="collision">
+          <pose>0 0 0.6 0 0 0</pose>
+          <geometry><box><size>1 0.045 1.2</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <pose>0 0 0.6 0 0 0</pose>
+          <geometry><box><size>1 0.045 1.2</size></box></geometry>
+          <material>
+            <script>
+              <uri>file://media/materials/scripts/gazebo.material</uri>
+              <name>Gazebo/Grey</name>
+            </script>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="Wall_15">
+      <static>1</static>
+      <pose>-2.5 3 0 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <pose>0 0 0.6 0 0 0</pose>
+          <geometry><box><size>1 0.045 1.2</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <pose>0 0 0.6 0 0 0</pose>
+          <geometry><box><size>1 0.045 1.2</size></box></geometry>
+          <material>
+            <script>
+              <uri>file://media/materials/scripts/gazebo.material</uri>
+              <name>Gazebo/Grey</name>
+            </script>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="Wall_16">
+      <static>1</static>
+      <pose>0 5 0 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <pose>0 0 0.6 0 0 0</pose>
+          <geometry><box><size>6 0.045 1.2</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <pose>0 0 0.6 0 0 0</pose>
+          <geometry><box><size>6 0.045 1.2</size></box></geometry>
+          <material>
+            <script>
+              <uri>file://media/materials/scripts/gazebo.material</uri>
+              <name>Gazebo/Grey</name>
+            </script>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="Wall_5">
+      <static>1</static>
+      <pose>2.5 3 0 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <pose>0 0 0.6 0 0 0</pose>
+          <geometry><box><size>1 0.045 1.2</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <pose>0 0 0.6 0 0 0</pose>
+          <geometry><box><size>1 0.045 1.2</size></box></geometry>
+          <material>
+            <script>
+              <uri>file://media/materials/scripts/gazebo.material</uri>
+              <name>Gazebo/Grey</name>
+            </script>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="Wall_6">
+      <static>1</static>
+      <pose>2 3.5 0 0 0 1.57</pose>
+      <link name="link">
+        <collision name="collision">
+          <pose>0 0 0.6 0 0 0</pose>
+          <geometry><box><size>1 0.045 1.2</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <pose>0 0 0.6 0 0 0</pose>
+          <geometry><box><size>1 0.045 1.2</size></box></geometry>
+          <material>
+            <script>
+              <uri>file://media/materials/scripts/gazebo.material</uri>
+              <name>Gazebo/Grey</name>
+            </script>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="Wall_7">
+      <static>1</static>
+      <pose>1 3.5 0 0 0 1.57</pose>
+      <link name="link">
+        <collision name="collision">
+          <pose>0 0 0.6 0 0 0</pose>
+          <geometry><box><size>1 0.045 1.2</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <pose>0 0 0.6 0 0 0</pose>
+          <geometry><box><size>1 0.045 1.2</size></box></geometry>
+          <material>
+            <script>
+              <uri>file://media/materials/scripts/gazebo.material</uri>
+              <name>Gazebo/Grey</name>
+            </script>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="Wall_8">
+      <static>1</static>
+      <pose>0 4 0 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <pose>0 0 0.6 0 0 0</pose>
+          <geometry><box><size>2 0.045 1.2</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <pose>0 0 0.6 0 0 0</pose>
+          <geometry><box><size>2 0.045 1.2</size></box></geometry>
+          <material>
+            <script>
+              <uri>file://media/materials/scripts/gazebo.material</uri>
+              <name>Gazebo/Grey</name>
+            </script>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="Wall_9">
+      <static>1</static>
+      <pose>-2 0 0 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <pose>0 0 0.6 0 0 0</pose>
+          <geometry><box><size>2 0.045 1.2</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <pose>0 0 0.6 0 0 0</pose>
+          <geometry><box><size>2 0.045 1.2</size></box></geometry>
+          <material>
+            <script>
+              <uri>file://media/materials/scripts/gazebo.material</uri>
+              <name>Gazebo/Grey</name>
+            </script>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+  </world>
+</sdf>

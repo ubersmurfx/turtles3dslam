@@ -1,0 +1,60 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "ROS 2 Node Debug",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${command:cmake.launchTargetPath}",
+            "args": [],
+            "stopAtEntry": false,
+            "cwd": "${workspaceFolder}",
+            "environment": [
+                {
+                    "name": "ROS_DOMAIN_ID",
+                    "value": "55"
+                },
+                {
+                    "name": "RCL_ASSERT_RMW_ID_MATCHES",
+                    "value": "rmw_cyclonedds_cpp"
+                },
+                {
+                    "name": "RMW_IMPLEMENTATION",
+                    "value": "rmw_cyclonedds_cpp"
+                }
+            ],
+            "externalConsole": false,
+            "MIMode": "gdb",
+            "setupCommands": [
+                {
+                    "description": "Enable pretty-printing for gdb",
+                    "text": "-enable-pretty-printing",
+                    "ignoreFailures": true
+                }
+            ],
+            "preLaunchTask": "colcon build",
+            "miDebuggerPath": "/usr/bin/gdb"
+        },
+        {
+            "name": "C++ Single File",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/build/${fileBasenameNoExtension}",
+            "args": [],
+            "stopAtEntry": false,
+            "cwd": "${workspaceFolder}",
+            "environment": [],
+            "externalConsole": false,
+            "MIMode": "gdb",
+            "setupCommands": [
+                {
+                    "description": "Enable pretty-printing for gdb",
+                    "text": "-enable-pretty-printing",
+                    "ignoreFailures": true
+                }
+            ],
+            "preLaunchTask": "build single file",
+            "miDebuggerPath": "/usr/bin/gdb"
+        }
+    ]
+}

@@ -1,0 +1,20 @@
+slam_toolbox:
+  ros__parameters:
+    scan_topic: /scan
+    odom_topic: /odom
+    map_topic: /map
+    mode: mapping
+
+    max_laser_range: 30.0
+    minimum_time_interval: 0.5
+    transform_timeout: 0.2
+
+    resolution: 0.05
+    map_update_interval: 5.0
+    
+    throttle_scans: 1
+    odom_frame: odom
+    
+    # Для асинхронного режима
+    use_async_map_saving: true
+    map_file_name: /home/ros/workspace/src/tb2/maps/test.pcd

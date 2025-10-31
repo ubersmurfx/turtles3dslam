@@ -1,0 +1,15 @@
+
+simulation/workspace/qualification_bag/tb_office_v02_0.mcap
+simulation/workspace/.vscode/browse.vc.db-shm
+simulation/workspace/.vscode/browse.vc.db-wal
+simulation/workspace/.vscode/browse.vc.db
+
+*frames_*
+
+.vscode/*
+.idea/*
+
+**/__pycache__
+**/install
+**/log
+**/build
